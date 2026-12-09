@@ -4,12 +4,15 @@ import { useLocalStorage } from "./hooks/useLocalStorage";
 import { Door } from "./components/Door";
 import { surprises } from "./data/surprises";
 
+const TEST_MODE = true;
+
 function isUnlocked(day: number): boolean {
+  if (TEST_MODE) return true;
+
   const today = new Date();
 
   return today.getMonth() === 11 && day <= today.getDate();
 }
-
 function App() {
   const [opened, setOpened] = useLocalStorage<number[]>("opened-doors", []);
   function openDoor(day: number) {
