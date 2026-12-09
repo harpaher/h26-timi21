@@ -4,28 +4,37 @@ body {
   background: #0f2a1f;
   color: #fbf7f2;
 }
+
 .app {
   max-width: 900px;
   margin: 0 auto;
   padding: 2rem;
 }
+
 h1 {
-  margin-bottom: 0.25rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #f2c14e;
 }
+
 .count {
   margin-top: 0;
   color: #c9d8cf;
+  text-align: center;
 }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 1rem;
+  gap: 1.5rem;
 } /* Hvert hólf: perspective gefur hurðinni þrívídd þegar hún snýst */
+
 .cell {
   position: relative;
   aspect-ratio: 1;
   perspective: 600px;
 }
+
 .inside {
   position: absolute;
   inset: 0;
@@ -39,13 +48,16 @@ h1 {
   justify-content: center;
   text-align: center;
 }
+
 .inside p {
   margin: 0;
 }
+
 .day-small {
   font-weight: 700;
   color: #b23a2e;
 }
+
 .door {
   position: absolute;
   inset: 0;
@@ -61,10 +73,27 @@ h1 {
   justify-content: center;
   gap: 0.4rem;
 }
+
 .door:disabled {
   cursor: default;
 }
+
 .day {
   font-size: 2rem;
   font-weight: 700;
+}
+
+.reset-button {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: #b23a2e;
+  color: #fbf7f2;
+  border: 2px solid #f2c14e;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  background: #922e24;
 }

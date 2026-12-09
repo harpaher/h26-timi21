@@ -1,6 +1,6 @@
 import confetti from "canvas-confetti";
 import { Toaster, toast } from "sonner";
-import { useState } from "react";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 import { Door } from "./components/Door";
 import { surprises } from "./data/surprises";
 
@@ -11,7 +11,7 @@ function isUnlocked(day: number): boolean {
 }
 
 function App() {
-  const [opened, setOpened] = useState<number[]>([]);
+  const [opened, setOpened] = useLocalStorage<number[]>("opened-doors", []);
   function openDoor(day: number) {
     if (!isUnlocked(day)) {
       toast.error("Þolinmæði! Þessi dagur er ekki kominn.");
@@ -31,6 +31,10 @@ function App() {
     <div className="app">
       <h1 className="title">Jóladagatal</h1>
 
+      <p className="count">
+        {opened.length} af {surprises.length} hólfum opnuð
+      </p>
+
       <div className="grid">
         {surprises.map((surprise, index) => {
           const day = index + 1;
@@ -40,6 +44,9 @@ function App() {
           );
         })}
       </div>
+      <button type="button" className="reset-button" onClick={() => setOpened([])}>
+        Endurstilla jóladagatal
+      </button>
 
       <Toaster />
     </div>
