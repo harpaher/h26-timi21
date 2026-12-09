@@ -2,7 +2,7 @@ export const surprises: string[] = [
   "Drekktu heitt kakó í dag.",
   "Sendu vini falleg skilaboð.",
   "Hlustaðu á uppáhalds jólalagið þitt.",
-  "Horðu á jólamynd",
+  "Taktu góðan göngutúr í Kjarnaskógi.",
   "Farðu í hressandi göngutúr.",
   "Borðaðu eitthvað sérstaklega gott.",
   "Gerðu góðverk í dag.",
@@ -22,5 +22,5 @@ export const surprises: string[] = [
   "Njóttu rólegrar stundar og hugleiddu.",
   "Hlustaðu á jólalög með einhverju sem þér þykir vænt um.",
   "Kíktu í heimsókn til vinar.",
-  "Gleðileg jól og njóttu dagsins!",
+  "Gleðileg jól🎄Njóttu dagsins í botn!",
 ];

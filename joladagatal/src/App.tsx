@@ -1,3 +1,4 @@
+import confetti from "canvas-confetti";
 import { Toaster, toast } from "sonner";
 import { useState } from "react";
 import { Door } from "./components/Door";
@@ -10,6 +11,10 @@ function App() {
 
     setOpened([...opened, day]);
     toast(`${day}. desember: ${surprises[day - 1]}`);
+
+    if (day === 24) {
+      confetti({ particleCount: 200, spread: 90 });
+    }
   }
   return (
     <div className="app">
@@ -22,6 +27,8 @@ function App() {
           return <Door key={day} day={day} surprise={surprise} isOpen={opened.includes(day)} onOpen={openDoor} />;
         })}
       </div>
+
+      <Toaster />
     </div>
   );
 }

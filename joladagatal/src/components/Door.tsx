@@ -18,9 +18,12 @@ export function Door({ day, surprise, isOpen, onOpen }: DoorProps) {
 
       <motion.button
         className="door"
+        aria-label={`${day}. desember`}
         style={{ transformOrigin: "left" }}
         animate={{ rotateY: isOpen ? -110 : 0 }}
         transition={{ duration: 0.6 }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
         onClick={() => onOpen(day)}
       >
         <span className="day">{day}</span>
