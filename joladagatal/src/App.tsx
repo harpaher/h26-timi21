@@ -4,9 +4,20 @@ import { useState } from "react";
 import { Door } from "./components/Door";
 import { surprises } from "./data/surprises";
 
+function isUnlocked(day: number): boolean {
+  const today = new Date();
+
+  return today.getMonth() === 11 && day <= today.getDate();
+}
+
 function App() {
   const [opened, setOpened] = useState<number[]>([]);
   function openDoor(day: number) {
+    if (!isUnlocked(day)) {
+      toast.error("Þolinmæði! Þessi dagur er ekki kominn.");
+      return;
+    }
+
     if (opened.includes(day)) return;
 
     setOpened([...opened, day]);
@@ -24,7 +35,9 @@ function App() {
         {surprises.map((surprise, index) => {
           const day = index + 1;
 
-          return <Door key={day} day={day} surprise={surprise} isOpen={opened.includes(day)} onOpen={openDoor} />;
+          return (
+            <Door key={day} day={day} surprise={surprise} isOpen={opened.includes(day)} isLocked={!isUnlocked(day)} onOpen={openDoor} />
+          );
         })}
       </div>
 

@@ -1,14 +1,15 @@
-import { Gift } from "lucide-react";
+import { Gift, Lock } from "lucide-react";
 import { motion } from "motion/react";
 
 type DoorProps = {
   day: number;
   surprise: string;
   isOpen: boolean;
+  isLocked: boolean;
   onOpen: (day: number) => void;
 };
 
-export function Door({ day, surprise, isOpen, onOpen }: DoorProps) {
+export function Door({ day, surprise, isOpen, isLocked, onOpen }: DoorProps) {
   return (
     <div className="cell">
       <div className="inside">
@@ -27,7 +28,7 @@ export function Door({ day, surprise, isOpen, onOpen }: DoorProps) {
         onClick={() => onOpen(day)}
       >
         <span className="day">{day}</span>
-        <Gift />
+        {isLocked ? <Lock /> : <Gift />}
       </motion.button>
     </div>
   );
