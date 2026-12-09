@@ -4,7 +4,7 @@ import { useLocalStorage } from "./hooks/useLocalStorage";
 import { Door } from "./components/Door";
 import { surprises } from "./data/surprises";
 
-const TEST_MODE = true;
+const TEST_MODE = false;
 
 function isUnlocked(day: number): boolean {
   if (TEST_MODE) return true;
