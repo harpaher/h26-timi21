@@ -1,10 +1,16 @@
+import { Toaster, toast } from "sonner";
 import { useState } from "react";
 import { Door } from "./components/Door";
 import { surprises } from "./data/surprises";
 
 function App() {
   const [opened, setOpened] = useState<number[]>([]);
+  function openDoor(day: number) {
+    if (opened.includes(day)) return;
 
+    setOpened([...opened, day]);
+    toast(`${day}. desember: ${surprises[day - 1]}`);
+  }
   return (
     <div className="app">
       <h1 className="title">Jóladagatal</h1>
